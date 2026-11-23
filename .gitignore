@@ -1,14 +1,4 @@
 # ----
-# core
-# ----
-
-services/core/ddns/*
-!services/core/ddns/config.sample.json
-
-services/core/letsencrypt/*
-!services/core/letsencrypt/.keep
-
-# ----
 # dagu
 # ----
 

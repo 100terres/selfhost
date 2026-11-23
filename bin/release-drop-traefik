@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+echo "1/5 Restart core"
+(cd services/core && docker compose up --detach --wait --remove-orphans)
+
+echo "2/5 Restart professional mastodon"
+(cd services/professional-mastodon-instance && docker compose up --detach --wait --remove-orphans)
+
+echo "3/5 Remove the unused docker-socket-proxy network"
+docker network rm docker-socket-proxy || true
+
+echo "4/5 Delete ddns and letsencrypt data"
+rm -rf services/core/ddns services/core/letsencrypt
+
+echo "5/5 Running containers:"
+docker ps --format 'table {{.Names}}\t{{.Status}}'
+
+echo ""
+echo "Done! Next steps:"
+echo "  - Make sure services are still up and running"
+echo "  - Remove forwarding 80/443"
+echo "  - Delete bin/release-drop-traefik"
