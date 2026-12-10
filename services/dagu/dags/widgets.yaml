@@ -33,5 +33,5 @@ steps:
   - id: push
     run: cd /widgets && docker push core.registry:5000/100terres/widgets:latest
   - id: deploy
-    run: |
+    run: |-
       RESPONSE=$(echo "DEPLOY_WIDGETS" | socat -t 300 - UNIX-CONNECT:"/var/lib/selfhost-ipc-worker/selfhost_ipc_worker.sock") && [ "$RESPONSE" = "STATUS:SUCCESS" ] && echo "Success: Task completed cleanly." || { echo "Error: Task failed or daemon is down. Response: '$RESPONSE'"; exit 1; }
