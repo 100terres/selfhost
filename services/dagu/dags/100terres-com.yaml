@@ -4,6 +4,11 @@ type: chain
 retry_policy:
   limit: 0
 
+timeout_sec: 840
+
+defaults:
+  timeout_sec: 300
+
 schedule: "0/15 * * * *"
 
 container:

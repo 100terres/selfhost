@@ -4,6 +4,11 @@ type: chain
 retry_policy:
   limit: 0
 
+timeout_sec: 840
+
+defaults:
+  timeout_sec: 300
+
 container:
   image: alpine:latest
   user: root
